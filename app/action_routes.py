@@ -21,7 +21,7 @@ def create_folder():
                 with conn.cursor() as cur:
                     cur.execute(
                         """
-                        insert into folders(
+                        insert into todoo_schema.folders(
                             user_id
                             , folder_name
                         )
@@ -92,7 +92,7 @@ def create_task():
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    insert into tasks(
+                    insert into todoo_schema.tasks(
                         folder_id
                         , task_desc  
                     )

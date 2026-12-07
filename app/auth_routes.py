@@ -32,7 +32,7 @@ def main_page():
                         folder_id
                         , folder_name
                         , created_at
-                    from folders
+                    from todoo_schema.folders
                     where user_id = %s
                         and is_deleted = FALSE
                     order by created_at desc
@@ -50,7 +50,7 @@ def main_page():
                             folder_id
                             , folder_name
                             , created_at
-                        from folders
+                        from todoo_schema.folders
                         where folder_id = %s
                             and user_id = %s
                             and is_deleted = FALSE
@@ -67,7 +67,7 @@ def main_page():
                                 task_id
                                 , task_desc
                                 , is_done
-                            from tasks
+                            from todoo_schema.tasks
                             where folder_id = %s
                                 and is_deleted = FALSE
                             order by created_at desc
@@ -104,7 +104,7 @@ def login():
                     SELECT
                         user_id
                         , pwd_hash
-                    FROM users
+                    FROM todoo_schema.users
                     WHERE email = %s
                     OR username = %s
                     """,
@@ -168,7 +168,7 @@ def signup():
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    INSERT INTO users (
+                    INSERT INTO todoo_schema.users (
                         first_name,
                         last_name,
                         email,

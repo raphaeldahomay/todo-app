@@ -22,7 +22,7 @@ def username_exists(username):
             cur.execute(
                 """
                 select 1
-                from users
+                from todoo_schema.users
                 where username = %s
                 """
                 , (username,)
@@ -39,7 +39,7 @@ def email_exists(email):
             cur.execute(
                 """
                 select 1
-                from users
+                from todoo_schema.users
                 where email = %s
                 """
                 , (email,)
